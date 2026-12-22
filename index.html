@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[ENG205] LESSON 4 - HOMEWORK | Looking for a man (A1 Listening)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 1.7rem;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .question-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .question-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .choice-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .choice-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      color: var(--success);
+    }
+
+    .feedback.wrong {
+      color: var(--danger);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .score-pill {
+      font-weight: 700;
+      color: var(--accent);
+      margin-left: auto;
+    }
+
+    .gap-input {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 4px 8px;
+      width: 125px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .gap-input.ok {
+      border-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    .gap-input.bad {
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .dialogue-line {
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-alt);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .dialogue-line.claire {
+      border-left-color: var(--warning);
+    }
+
+    .speaker {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .dialogue-line.claire .speaker {
+      color: var(--warning);
+    }
+
+    .dictation-box {
+      width: 100%;
+      min-height: 220px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">ENG205-K26 · Session 04 · UNIT 2: PEOPLE</span>
+      <h1>[ENG205] LESSON 4 - HOMEWORK: Looking for a man</h1>
+      <p class="subtitle">
+        A1 English Listening Test — Complete Dictation, Exercise 1 (Yes/No), and Exercise 2 (Gap-Fill) ·
+        <a href="https://test-english.com/listening/a1/looking-for-a-man-a1-english-listening-test/" target="_blank" rel="noopener noreferrer">Open Official Test-English Page</a>
+      </p>
+    </header>
+
+    <div class="card">
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/VOtVyzzFE6Y"
+          title="Looking for a man - A1 English Listening Test"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="ex1" type="button">Exercise 1 (Yes / No)</button>
+      <button class="tab-btn" data-tab="ex2" type="button">Exercise 2 (Gap-Fill)</button>
+      <button class="tab-btn" data-tab="transcript" type="button">Official Transcript</button>
+      <button class="tab-btn" data-tab="dictation" type="button">Dictation Practice</button>
+    </div>
+
+    <section id="panel-ex1" class="card panel active">
+      <h2>Exercise 1: True or False (Yes / No)</h2>
+      <p class="subtitle" style="margin-bottom: 16px;">
+        Listen to the conversation between a police officer and Claire. Choose <strong>Yes</strong> or <strong>No</strong> for questions 1 to 8.
+      </p>
+      <div id="ex1-list"></div>
+      <div class="actions">
+        <button class="btn" id="check-ex1" type="button">Check Exercise 1</button>
+        <button class="btn btn-secondary" id="fill-ex1" type="button">Show Official Answers</button>
+        <span class="score-pill" id="score-ex1"></span>
+      </div>
+    </section>
+
+    <section id="panel-ex2" class="card panel">
+      <h2>Exercise 2: Write One Word in Each Gap</h2>
+      <div id="ex2-passage"></div>
+      <div class="actions">
+        <button class="btn" id="check-ex2" type="button">Check Exercise 2</button>
+        <button class="btn btn-secondary" id="fill-ex2" type="button">Show Official Answers</button>
+        <span class="score-pill" id="score-ex2"></span>
+      </div>
+    </section>
+
+    <section id="panel-transcript" class="card panel">
+      <h2>Complete Official Transcript</h2>
+      <div id="transcript-lines"></div>
+    </section>
+
+    <section id="panel-dictation" class="card panel">
+      <h2>Dictation Practice (Type All Sentences)</h2>
+      <p class="subtitle" style="margin-bottom: 12px;">
+        Type what you hear below, then click <strong>Compare Word Accuracy</strong> to verify against the official transcript.
+      </p>
+      <textarea id="dictation-input" class="dictation-box" placeholder="Type all sentences from the listening audio here..."></textarea>
+      <div class="actions">
+        <button class="btn" id="compare-dictation" type="button">Compare Word Accuracy</button>
+        <button class="btn btn-secondary" id="load-official-dictation" type="button">Load Complete Official Text</button>
+        <span class="score-pill" id="dictation-score"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const EX1_QUESTIONS = [
+      {
+        id: 1,
+        text: "Benjamin lives on this street.",
+        answer: "no",
+        explanation: "No — his girlfriend lives on this street; Benjamin lives next to the big hat shop on Saint Joseph's Street."
+      },
+      {
+        id: 2,
+        text: "He is tall.",
+        answer: "no",
+        explanation: "No — the officer says 'He is not very tall. He's 5 feet 7 inches.'"
+      },
+      {
+        id: 3,
+        text: "He has blond hair and a blond beard.",
+        answer: "yes",
+        explanation: "Yes — 'His hair is long and blond. His beard is blond too.'"
+      },
+      {
+        id: 4,
+        text: "His eyes are green and blue.",
+        answer: "no",
+        explanation: "No — one eye is green (or blue) and the other eye is brown."
+      },
+      {
+        id: 5,
+        text: "He wears glasses only when he needs to read.",
+        answer: "no",
+        explanation: "No — he only needs them for reading, but he wears them all the time."
+      },
+      {
+        id: 6,
+        text: "He loves wearing hats.",
+        answer: "yes",
+        explanation: "Yes — he always wears hats, buys hats very often, and has a very large collection of hats."
+      },
+      {
+        id: 7,
+        text: "His jacket is black.",
+        answer: "yes",
+        explanation: "Yes — he always wears a black leather jacket."
+      },
+      {
+        id: 8,
+        text: "His dog is all white.",
+        answer: "no",
+        explanation: "No — the dog is big and white with brown spots."
+      }
+    ];
+
+    const TRANSCRIPT = [
+      { speaker: "POLICE OFFICER", text: "Excuse me. We're looking for a very dangerous man. His name is Benjamin Scot, and his girlfriend lives on this street. Do you know him? Do you know where he is?" },
+      { speaker: "CLAIRE", text: "Is he short?" },
+      { speaker: "OFFICER", text: "Yes! He is not very tall. He's 5 feet 7 inches." },
+      { speaker: "CLAIRE", text: "Does he have a beard?" },
+      { speaker: "OFFICER", text: "Yes! He has a long beard. He never shaves it because his girlfriend loves men with beards." },
+      { speaker: "CLAIRE", text: "Does he have long blond hair?" },
+      { speaker: "OFFICER", text: "Yes! His hair is long and blond. His beard is blond too." },
+      { speaker: "CLAIRE", text: "Are his eyes different colours?" },
+      { speaker: "OFFICER", text: "Yes! One of his eyes is green… or blue… I think it's green. And the other eye is brown. So, have you seen this man?" },
+      { speaker: "CLAIRE", text: "Em... Let me think. Is he wearing glasses?" },
+      { speaker: "OFFICER", text: "Yes! He only needs them for reading, but he wears them all the time." },
+      { speaker: "CLAIRE", text: "Are his glasses white?" },
+      { speaker: "OFFICER", text: "Yes, exactly! They're white." },
+      { speaker: "CLAIRE", text: "Is he wearing a red hat?" },
+      { speaker: "OFFICER", text: "Yes, yes. He always wears hats. He lives next to the big hat shop on Saint Joseph's Street and buys hats there very often. He has a very large collection of hats. And red is his favourite colour, so probably he is wearing a red hat today." },
+      { speaker: "CLAIRE", text: "Is he wearing a black jacket?" },
+      { speaker: "OFFICER", text: "Yes! He always wears a black leather jacket." },
+      { speaker: "CLAIRE", text: "Does he have a dog with him?" },
+      { speaker: "OFFICER", text: "Yes, he does!" },
+      { speaker: "CLAIRE", text: "Is the dog big and white with brown spots?" },
+      { speaker: "OFFICER", text: "Yes! He always takes that dog with him. He loves that dog more than he loves his girlfriend. So… have you seen this man? Do you know where he is?" },
+      { speaker: "CLAIRE", text: "No, sorry. I've never seen this man. I have no idea who he is." }
+    ];
+
+    const EX2_GAPS = [
+      { id: 1, answer: "dangerous" },
+      { id: 2, answer: "inches" },
+      { id: 3, answer: "shaves" },
+      { id: 4, answer: "blond" },
+      { id: 5, answer: "brown" },
+      { id: 6, answer: "reading" },
+      { id: 7, answer: "collection" },
+      { id: 8, answer: "leather" },
+      { id: 9, answer: "spots" },
+      { id: 10, answer: "idea" }
+    ];
+
+    const EX2_LINES = [
+      "<strong>POLICE OFFICER:</strong> Excuse me. We're looking for a very {{1}} man. His name is Benjamin Scot, and his girlfriend lives on this street. Do you know him? Do you know where he is?",
+      "<strong>CLAIRE:</strong> Is he short?",
+      "<strong>OFFICER:</strong> Yes! He is not very tall. He's 5 feet 7 {{2}}.",
+      "<strong>CLAIRE:</strong> Does he have a beard?",
+      "<strong>OFFICER:</strong> Yes! He has a long beard. He never {{3}} it because his girlfriend loves men with beards.",
+      "<strong>CLAIRE:</strong> Does he have long blond hair?",
+      "<strong>OFFICER:</strong> Yes! His hair is long and {{4}}. His beard is blond too.",
+      "<strong>CLAIRE:</strong> Are his eyes different colours?",
+      "<strong>OFFICER:</strong> Yes! One of his eyes is green… or blue… I think it's green. And the other eye is {{5}}. So, have you seen this man?",
+      "<strong>CLAIRE:</strong> Em... Let me think. Is he wearing glasses?",
+      "<strong>OFFICER:</strong> Yes! He only needs them for {{6}}, but he wears them all the time.",
+      "<strong>CLAIRE:</strong> Are his glasses white?",
+      "<strong>OFFICER:</strong> Yes, exactly! They're white.",
+      "<strong>CLAIRE:</strong> Is he wearing a red hat?",
+      "<strong>OFFICER:</strong> Yes, yes. He always wears hats. He lives next to the big hat shop on Saint Joseph's Street and buys hats there very often. He has a very large {{7}} of hats. And red is his favourite colour, so probably he is wearing a red hat today.",
+      "<strong>CLAIRE:</strong> Is he wearing a black jacket?",
+      "<strong>OFFICER:</strong> Yes! He always wears a black {{8}} jacket.",
+      "<strong>CLAIRE:</strong> Does he have a dog with him?",
+      "<strong>OFFICER:</strong> Yes, he does!",
+      "<strong>CLAIRE:</strong> Is the dog big and white with brown {{9}}?",
+      "<strong>OFFICER:</strong> Yes! He always takes that dog with him. He loves that dog more than he loves his girlfriend. So… have you seen this man? Do you know where he is?",
+      "<strong>CLAIRE:</strong> No, sorry. I've never seen this man. I have no {{10}} who he is."
+    ];
+
+    function renderEx1() {
+      const container = document.getElementById("ex1-list");
+      container.innerHTML = EX1_QUESTIONS.map((q) => `
+        <div class="question-item" data-qid="${q.id}">
+          <div class="question-row">
+            <div><strong>${q.id}.</strong> ${q.text}</div>
+            <div class="choice-group">
+              <label><input type="radio" name="q${q.id}" value="yes" /> Yes</label>
+              <label><input type="radio" name="q${q.id}" value="no" /> No</label>
+            </div>
+          </div>
+          <div class="feedback" id="fb-${q.id}">${q.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderEx2() {
+      const container = document.getElementById("ex2-passage");
+      container.innerHTML = EX2_LINES.map((line) => {
+        const replaced = line.replace(/\{\{(\d+)\}\}/g, (_, num) =>
+          `<input class="gap-input" data-gap="${num}" aria-label="Gap ${num}" placeholder="(${num})" />`
+        );
+        return `<p class="dialogue-line">${replaced}</p>`;
+      }).join("");
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById("transcript-lines");
+      container.innerHTML = TRANSCRIPT.map((entry) => {
+        const cls = entry.speaker === "CLAIRE" ? "dialogue-line claire" : "dialogue-line";
+        return `<p class="${cls}"><span class="speaker">${entry.speaker}:</span>${entry.text}</p>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("check-ex1").addEventListener("click", () => {
+      let correct = 0;
+      EX1_QUESTIONS.forEach((q) => {
+        const checked = document.querySelector(`input[name="q${q.id}"]:checked`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.classList.add("show");
+        fb.classList.remove("correct", "wrong");
+        if (checked && checked.value === q.answer) {
+          correct += 1;
+          fb.classList.add("correct");
+        } else {
+          fb.classList.add("wrong");
+        }
+      });
+      document.getElementById("score-ex1").textContent = `Score: ${correct} / ${EX1_QUESTIONS.length}`;
+    });
+
+    document.getElementById("fill-ex1").addEventListener("click", () => {
+      EX1_QUESTIONS.forEach((q) => {
+        const target = document.querySelector(`input[name="q${q.id}"][value="${q.answer}"]`);
+        if (target) target.checked = true;
+      });
+      document.getElementById("check-ex1").click();
+    });
+
+    document.getElementById("check-ex2").addEventListener("click", () => {
+      let correct = 0;
+      EX2_GAPS.forEach((g) => {
+        const input = document.querySelector(`.gap-input[data-gap="${g.id}"]`);
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove("ok", "bad");
+        if (val === g.answer) {
+          correct += 1;
+          input.classList.add("ok");
+        } else {
+          input.classList.add("bad");
+        }
+      });
+      document.getElementById("score-ex2").textContent = `Score: ${correct} / ${EX2_GAPS.length}`;
+    });
+
+    document.getElementById("fill-ex2").addEventListener("click", () => {
+      EX2_GAPS.forEach((g) => {
+        const input = document.querySelector(`.gap-input[data-gap="${g.id}"]`);
+        input.value = g.answer;
+      });
+      document.getElementById("check-ex2").click();
+    });
+
+    function normalizeWords(str) {
+      return str
+        .toLowerCase()
+        .replace(/[^a-z0-9'\s]/g, " ")
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    document.getElementById("load-official-dictation").addEventListener("click", () => {
+      const fullText = TRANSCRIPT.map((t) => `${t.speaker}: ${t.text}`).join("\n");
+      document.getElementById("dictation-input").value = fullText;
+    });
+
+    document.getElementById("compare-dictation").addEventListener("click", () => {
+      const official = normalizeWords(TRANSCRIPT.map((t) => t.text).join(" "));
+      const typed = normalizeWords(
+        document.getElementById("dictation-input").value.replace(/^(POLICE OFFICER|OFFICER|CLAIRE):/gm, "")
+      );
+      const refCounts = new Map();
+      official.forEach((w) => refCounts.set(w, (refCounts.get(w) || 0) + 1));
+      let matched = 0;
+      typed.forEach((w) => {
+        const c = refCounts.get(w) || 0;
+        if (c > 0) {
+          matched += 1;
+          refCounts.set(w, c - 1);
+        }
+      });
+      const pct = official.length ? Math.round((matched / official.length) * 100) : 0;
+      document.getElementById("dictation-score").textContent =
+        `Matched: ${matched} / ${official.length} words (${pct}%)`;
+    });
+
+    renderEx1();
+    renderEx2();
+    renderTranscript();
+  </script>
+</body>
+</html>

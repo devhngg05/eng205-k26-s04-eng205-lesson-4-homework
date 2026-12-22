@@ -1,0 +1,14 @@
+# Auto-Pilot internal files (DO NOT COMMIT)
+TASK.md
+AGENT_INSTRUCTIONS.md
+result.json
+result.prev.*.json
+.autopilot-prompt.txt
+assets/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
